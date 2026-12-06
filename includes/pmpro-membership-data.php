@@ -110,6 +110,12 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 	$membership_trial_amount = $user->import_membership_trial_amount;
 	$membership_trial_limit = $user->import_membership_trial_limit;
 	$membership_status = $user->import_membership_status;
+
+	// Normalize the status so case, stray spaces, and the US spelling of cancelled still match.
+	$membership_status = is_string( $membership_status ) ? strtolower( trim( $membership_status ) ) : '';
+	if ( $membership_status === 'canceled' ) {
+		$membership_status = 'cancelled';
+	}
 	$membership_startdate = $user->import_membership_startdate;
 	$membership_enddate = $user->import_membership_enddate;
 	$membership_timestamp = $user->import_membership_timestamp;
@@ -211,8 +217,10 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 			// (LearnDash, BuddyPress, etc.) revoke whatever they granted a moment ago.
 			// changed and admin_changed are left out because they mean the level was replaced and skip the cancel actions.
 			$old_member_statuses = array( 'inactive', 'cancelled', 'admin_cancelled', 'expired' );
-			$imported_status     = is_string( $membership_status ) ? strtolower( trim( $membership_status ) ) : '';
-			$cancel_status       = in_array( $imported_status, $old_member_statuses, true ) ? $imported_status : '';
+			$cancel_status       = in_array( $membership_status, $old_member_statuses, true ) ? $membership_status : '';
+			if ( ! empty( $membership_status ) && $membership_status !== 'active' && empty( $cancel_status ) ) {
+				add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_unknown_status', 10, 2 );
+			}
 			$enddate_in_past     = ! empty( $membership_enddate ) && $membership_enddate !== 'NULL' && strtotime( $membership_enddate, current_time( 'timestamp' ) ) < current_time( 'timestamp' );
 			if ( ! empty( $cancel_status ) || $enddate_in_past ) {
 				// A past end date with no old-member status defaults to inactive.
@@ -382,6 +390,21 @@ function pmproiucsv_report_non_existent_level( $errors, $user_ids ) {
 	$error_message = __( "Failed to import membership level. Level does not exist. Please confirm your membership_id value corresponds to one of your membership ID's", 'pmpro-import-users-from-csv' );
 
 	$errors[] = new WP_Error( 'level_not_found', $error_message );
+
+	return $errors;
+
+}
+
+/**
+ * Throw a warning when the membership_status value is not one the import supports.
+ *
+ * @since TBD
+ */
+function pmproiucsv_report_unknown_status( $errors, $user_ids ) {
+
+	$error_message = __( 'Unrecognized membership_status value. Use active, inactive, cancelled, admin_cancelled, or expired. The membership was imported as active, or as inactive if the end date is in the past.', 'pmpro-import-users-from-csv' );
+
+	$errors[] = new WP_Error( 'unknown_membership_status', $error_message );
 
 	return $errors;
 
