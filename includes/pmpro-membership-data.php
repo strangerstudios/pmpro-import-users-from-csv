@@ -205,17 +205,26 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 			  add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_non_existent_level', 10, 2 );
       }
 
-			// If the imported status is inactive, or the end date is in the past, deactivate the level.
+			// If the imported status is an old-member status, or the end date is in the past, deactivate the level.
 			// pmpro_changeMembershipLevel() always inserts an active row, so route the deactivation through
 			// pmpro_cancelMembershipLevel() so the standard membership change actions fire and integrations
 			// (LearnDash, BuddyPress, etc.) revoke whatever they granted a moment ago.
-			$enddate_in_past = ! empty( $membership_enddate ) && $membership_enddate !== 'NULL' && strtotime( $membership_enddate, current_time( 'timestamp' ) ) < current_time( 'timestamp' );
-			if ( $membership_status === 'inactive' || $enddate_in_past ) {
+			// changed and admin_changed are left out because they mean the level was replaced and skip the cancel actions.
+			$old_member_statuses = array( 'inactive', 'cancelled', 'admin_cancelled', 'expired' );
+			$imported_status     = is_string( $membership_status ) ? strtolower( trim( $membership_status ) ) : '';
+			$cancel_status       = in_array( $imported_status, $old_member_statuses, true ) ? $imported_status : '';
+			$enddate_in_past     = ! empty( $membership_enddate ) && $membership_enddate !== 'NULL' && strtotime( $membership_enddate, current_time( 'timestamp' ) ) < current_time( 'timestamp' );
+			if ( ! empty( $cancel_status ) || $enddate_in_past ) {
+				// A past end date with no old-member status defaults to inactive.
+				if ( empty( $cancel_status ) ) {
+					$cancel_status = 'inactive';
+				}
+
 				// Don't touch payment gateways for imported data. Subscriptions for this import are created further down.
 				// PMPro 2.x ignores pmpro_cancel_previous_subscriptions when cancelling a single level, so also clear the orders to cancel.
 				add_filter( 'pmpro_cancel_previous_subscriptions', '__return_false', 999 );
 				add_filter( 'pmpro_other_order_ids_to_cancel', '__return_empty_array', 999 );
-				$cancelled = pmpro_cancelMembershipLevel( $membership_id, $user_id, 'inactive' );
+				$cancelled = pmpro_cancelMembershipLevel( $membership_id, $user_id, $cancel_status );
 				remove_filter( 'pmpro_cancel_previous_subscriptions', '__return_false', 999 );
 				remove_filter( 'pmpro_other_order_ids_to_cancel', '__return_empty_array', 999 );
 
@@ -223,10 +232,11 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 				if ( $cancelled && ! empty( $membership_enddate ) && $membership_enddate !== 'NULL' ) {
 					$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table; prepared.
 						$wpdb->prepare(
-							"UPDATE {$wpdb->pmpro_memberships_users} SET enddate = %s WHERE user_id = %d AND membership_id = %d AND status = 'inactive' ORDER BY id DESC LIMIT 1",
+							"UPDATE {$wpdb->pmpro_memberships_users} SET enddate = %s WHERE user_id = %d AND membership_id = %d AND status = %s ORDER BY id DESC LIMIT 1",
 							$membership_enddate,
 							$user_id,
-							$membership_id
+							$membership_id,
+							$cancel_status
 						)
 					);
 				}
