@@ -207,7 +207,8 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 				'enddate' => $membership_enddate
 			);
 
-      if ( ! pmpro_changeMembershipLevel( $custom_level, $user_id ) ) {
+			$level_changed = pmpro_changeMembershipLevel( $custom_level, $user_id );
+      if ( ! $level_changed ) {
 			  add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_non_existent_level', 10, 2 );
       }
 
@@ -218,7 +219,10 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 			// changed and admin_changed are left out because they mean the level was replaced and skip the cancel actions.
 			$old_member_statuses = array( 'inactive', 'cancelled', 'admin_cancelled', 'expired' );
 			$cancel_status       = in_array( $membership_status, $old_member_statuses, true ) ? $membership_status : '';
-			if ( ! empty( $membership_status ) && $membership_status !== 'active' && empty( $cancel_status ) ) {
+			if ( $level_changed && ! empty( $membership_status ) && $membership_status !== 'active' && empty( $cancel_status ) ) {
+				// Collect the user and value so the warning can name them.
+				global $pmproiucsv_unknown_statuses;
+				$pmproiucsv_unknown_statuses[ $user_id ] = sanitize_text_field( $membership_status );
 				add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_unknown_status', 10, 2 );
 			}
 			$enddate_in_past     = ! empty( $membership_enddate ) && $membership_enddate !== 'NULL' && strtotime( $membership_enddate, current_time( 'timestamp' ) ) < current_time( 'timestamp' );
@@ -401,8 +405,20 @@ function pmproiucsv_report_non_existent_level( $errors, $user_ids ) {
  * @since TBD
  */
 function pmproiucsv_report_unknown_status( $errors, $user_ids ) {
+	global $pmproiucsv_unknown_statuses;
 
-	$error_message = __( 'Unrecognized membership_status value. Use active, inactive, cancelled, admin_cancelled, or expired. The membership was imported as active, or as inactive if the end date is in the past.', 'pmpro-import-users-from-csv' );
+	if ( empty( $pmproiucsv_unknown_statuses ) ) {
+		return $errors;
+	}
+
+	$users = array();
+	foreach ( (array) $pmproiucsv_unknown_statuses as $unknown_user_id => $unknown_status ) {
+		$users[] = sprintf( '%d (%s)', $unknown_user_id, $unknown_status );
+	}
+	$pmproiucsv_unknown_statuses = array();
+
+	/* translators: %s: comma-separated list of user IDs, each followed by its membership_status value in parentheses */
+	$error_message = sprintf( __( 'Unrecognized membership_status value. Use active, inactive, cancelled, admin_cancelled, or expired. The membership was imported as active, or as inactive if the end date is in the past. User IDs: %s', 'pmpro-import-users-from-csv' ), implode( ', ', $users ) );
 
 	$errors[] = new WP_Error( 'unknown_membership_status', $error_message );
 
