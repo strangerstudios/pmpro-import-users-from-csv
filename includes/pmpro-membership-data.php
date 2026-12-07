@@ -402,7 +402,7 @@ function pmproiucsv_report_non_existent_level( $errors, $user_ids ) {
 /**
  * Throw a warning when the membership_status value is not one the import supports.
  *
- * @since TBD
+ * @since 1.5.6
  */
 function pmproiucsv_report_unknown_status( $errors, $user_ids ) {
 	global $pmproiucsv_unknown_statuses;
