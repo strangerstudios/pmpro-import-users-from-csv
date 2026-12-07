@@ -2,40 +2,40 @@
 # This file is distributed under the same license as the Paid Memberships Pro - Import Members From CSV Add On plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paid Memberships Pro - Import Members From CSV Add On 1.5.5\n"
-"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
-"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T15:54:40+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-07T15:42:44+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Import Members From CSV Add On 1.5.6\n"
+"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-import-users-from-csv\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: pmpro-import-users-from-csv.php
+#: pmpro-import-users-from-csv.php:3
 msgid "Paid Memberships Pro - Import Members From CSV Add On"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: pmpro-import-users-from-csv.php
+#: pmpro-import-users-from-csv.php:4
 msgid "https://www.paidmembershipspro.com/add-ons/pmpro-import-users-csv/"
 msgstr ""
 
 #. Description of the plugin
-#: pmpro-import-users-from-csv.php
+#: pmpro-import-users-from-csv.php:5
 msgid "Import your users or members list to WordPress and automatically assign membership levels in PMPro."
 msgstr ""
 
 #. Author of the plugin
-#: pmpro-import-users-from-csv.php
+#: pmpro-import-users-from-csv.php:7
 msgid "Paid Memberships Pro"
 msgstr ""
 
 #. Author URI of the plugin
-#: pmpro-import-users-from-csv.php
+#: pmpro-import-users-from-csv.php:8
 msgid "https://www.paidmembershipspro.com"
 msgstr ""
 
@@ -65,21 +65,27 @@ msgid "usage: wp iucsv import /path/to/file.csv [--users_update=false] [--new_us
 msgstr ""
 
 #. translators: %1$s: URL of the recurring billing and expiration dates documentation
-#: includes/pmpro-membership-data.php:357
+#: includes/pmpro-membership-data.php:379
 #, php-format
 msgid "User imported with both an active subscription and a membership enddate. This configuration is not recommended with PMPro (%1$s). The enddate was still imported and will be used as the expiration date for this membership."
 msgstr ""
 
-#: includes/pmpro-membership-data.php:372
+#: includes/pmpro-membership-data.php:394
 msgid "Failed to import membership level. Level does not exist. Please confirm your membership_id value corresponds to one of your membership ID's"
 msgstr ""
 
-#: includes/pmpro-membership-data.php:387
-#: includes/pmpro-membership-data.php:390
+#. translators: %s: comma-separated list of user IDs, each followed by its membership_status value in parentheses
+#: includes/pmpro-membership-data.php:421
+#, php-format
+msgid "Unrecognized membership_status value. Use active, inactive, cancelled, admin_cancelled, or expired. The membership was imported as active, or as inactive if the end date is in the past. User IDs: %s"
+msgstr ""
+
+#: includes/pmpro-membership-data.php:436
+#: includes/pmpro-membership-data.php:439
 msgid "Skip Existing Members"
 msgstr ""
 
-#: includes/pmpro-membership-data.php:393
+#: includes/pmpro-membership-data.php:442
 msgid "Do not change the membership level of users with the same active membership level during import."
 msgstr ""
 
