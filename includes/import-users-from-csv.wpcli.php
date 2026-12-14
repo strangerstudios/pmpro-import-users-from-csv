@@ -11,8 +11,7 @@ WP_CLI::add_command( 'iucsv', function ( $args, $params ) {
 		case 'import':
 			$filepath = $args[1] ?? false;
 			if ( $filepath === false || ! file_exists( $filepath ) ) {
-				echo esc_html__( 'provided filename does not exists', 'pmpro-import-users-from-csv' ) . PHP_EOL;
-				exit;
+				WP_CLI::error( __( 'provided filename does not exists', 'pmpro-import-users-from-csv' ) );
 			}
 
 			// users_update defaults to true to match how this command has always behaved.

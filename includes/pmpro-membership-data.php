@@ -181,6 +181,9 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 		 * If there is a membership_subscription_transaction_id column with a value AND membership_status column with value active (or assume active if missing) AND the membership_enddate column is not empty, then (1) throw an warning but continue to import
 		 */
 
+		// Collect the user so the warning can name them.
+		global $pmproiucsv_sub_error_users;
+		$pmproiucsv_sub_error_users[] = $user_id;
 		add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_sub_error', 10, 2 );
 	}
 
@@ -208,9 +211,12 @@ function pmproiucsv_is_iu_post_user_import($user_id)
 			);
 
 			$level_changed = pmpro_changeMembershipLevel( $custom_level, $user_id );
-      if ( ! $level_changed ) {
-			  add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_non_existent_level', 10, 2 );
-      }
+			if ( ! $level_changed ) {
+				// Collect the user and level so the warning can name them.
+				global $pmproiucsv_missing_levels;
+				$pmproiucsv_missing_levels[ $user_id ] = sanitize_text_field( $membership_id );
+				add_filter( 'pmproiucsv_errors_filter', 'pmproiucsv_report_non_existent_level', 10, 2 );
+			}
 
 			// If the imported status is an old-member status, or the end date is in the past, deactivate the level.
 			// pmpro_changeMembershipLevel() always inserts an active row, so route the deactivation through
@@ -374,9 +380,17 @@ add_action("pmproiucsv_post_user_import", "pmproiucsv_is_iu_post_user_import");
  * @return array $error The error message that is set when an import fails.
  */
 function pmproiucsv_report_sub_error ( $errors, $user_ids ){
+	global $pmproiucsv_sub_error_users;
 
-	/* translators: %1$s: URL of the recurring billing and expiration dates documentation */
-	$error_message = sprintf( __( 'User imported with both an active subscription and a membership enddate. This configuration is not recommended with PMPro (%1$s). The enddate was still imported and will be used as the expiration date for this membership.', 'pmpro-import-users-from-csv' ), 'https://www.paidmembershipspro.com/important-notes-on-recurring-billing-and-expiration-dates-for-membership-levels/' );
+	if ( empty( $pmproiucsv_sub_error_users ) ) {
+		return $errors;
+	}
+
+	$users = implode( ', ', array_map( 'intval', (array) $pmproiucsv_sub_error_users ) );
+	$pmproiucsv_sub_error_users = array();
+
+	/* translators: %1$s: URL of the recurring billing and expiration dates documentation, %2$s: comma-separated list of user IDs */
+	$error_message = sprintf( __( 'User imported with both an active subscription and a membership enddate. This configuration is not recommended with PMPro (%1$s). The enddate was still imported and will be used as the expiration date for this membership. User IDs: %2$s', 'pmpro-import-users-from-csv' ), 'https://www.paidmembershipspro.com/important-notes-on-recurring-billing-and-expiration-dates-for-membership-levels/', $users );
 
 	$errors[] = new WP_Error( 'subscriptions_expiration', $error_message );
 
@@ -390,8 +404,20 @@ function pmproiucsv_report_sub_error ( $errors, $user_ids ){
  * @since 1.2
  */
 function pmproiucsv_report_non_existent_level( $errors, $user_ids ) {
-	
-	$error_message = __( "Failed to import membership level. Level does not exist. Please confirm your membership_id value corresponds to one of your membership ID's", 'pmpro-import-users-from-csv' );
+	global $pmproiucsv_missing_levels;
+
+	if ( empty( $pmproiucsv_missing_levels ) ) {
+		return $errors;
+	}
+
+	$users = array();
+	foreach ( (array) $pmproiucsv_missing_levels as $missing_user_id => $missing_level_id ) {
+		$users[] = sprintf( '%d (%s)', $missing_user_id, $missing_level_id );
+	}
+	$pmproiucsv_missing_levels = array();
+
+	/* translators: %s: comma-separated list of user IDs, each followed by its membership_id value in parentheses */
+	$error_message = sprintf( __( "Failed to import membership level. Level does not exist. Please confirm your membership_id value corresponds to one of your membership ID's. User IDs: %s", 'pmpro-import-users-from-csv' ), implode( ', ', $users ) );
 
 	$errors[] = new WP_Error( 'level_not_found', $error_message );
 
