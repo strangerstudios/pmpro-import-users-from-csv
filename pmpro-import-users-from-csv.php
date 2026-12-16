@@ -821,7 +821,7 @@ class PMPro_Import_Users_From_CSV {
 				// WordPress saves "&" in emails as "&amp;", so decode the saved email first.
 				if ( $user && empty( $userdata['user_login'] ) && ! empty( $userdata['user_email'] ) && strcasecmp( $userdata['user_email'], wp_specialchars_decode( $user->user_email ) ) !== 0 ) {
 					/* translators: 1: user ID, 2: email address of the existing user with that ID, 3: email address in the CSV row */
-					$error_message   = sprintf( __( 'User ID %1$d belongs to the email "%2$s" on this site, not "%3$s", and the row has no username, so this row was skipped. Add the user_login column, or if the IDs in your CSV are not user IDs from this site, set the column mapped to "User ID" to "Skip Column" and import again.', 'pmpro-import-users-from-csv' ), $user->ID, $user->user_email, $userdata['user_email'] );
+					$error_message   = sprintf( __( 'User ID %1$d belongs to the email "%2$s" on this site, not "%3$s", and the row has no username, so this row was skipped. Add the user_login column, or if the IDs in your CSV are not user IDs from this site, set the column mapped to "User ID" to "Skip Column" and import again.', 'pmpro-import-users-from-csv' ), $user->ID, wp_specialchars_decode( $user->user_email ), $userdata['user_email'] );
 					$errors[ $rkey ] = new WP_Error( 'user_id_mismatch', $error_message );
 					$rkey++;
 					$batch_count++;
