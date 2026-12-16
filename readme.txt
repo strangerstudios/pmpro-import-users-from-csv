@@ -2,8 +2,8 @@
 Contributors: strangerstudios
 Tags: paid memberships pro, import users from csv, import, csv, members
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 1.5.6
+Tested up to: 7.2
+Stable tag: 1.5.7
 
 Import your users or members list to WordPress and automatically assign membership levels in PMPro.
  
@@ -28,6 +28,11 @@ Please post it in the GitHub issue tracker here: https://github.com/strangerstud
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 1.5.7 - 2026-12-16 =
+* ENHANCEMENT: The "Level does not exist" and "active subscription and a membership enddate" import warnings now list the affected user IDs. #105 (@dparker1005)
+* BUG FIX: Fixed an issue where a row with a user ID and no username could overwrite a different user. These rows are now skipped if the email does not match the user with that ID. To change emails by user ID, include the `user_login` column. #105 (@dparker1005)
+* BUG FIX: The `wp iucsv import` command now exits with an error code when the file does not exist. #105 (@dparker1005)
+
 = 1.5.6 - 2026-12-07 =
 * BUG FIX/ENHANCEMENT: Imported `membership_status` values of `cancelled` (or `canceled`), `admin_cancelled` and `expired` are now kept, so those members are imported as inactive with that status even when their end date is in the future. Previously they were imported as active (or as `inactive` when the end date was in the past), and unrecognized `membership_status` values now show an import warning. #104 (@flintfromthebasement)
 
