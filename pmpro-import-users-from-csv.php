@@ -815,6 +815,18 @@ class PMPro_Import_Users_From_CSV {
 					$batch_count++;
 					continue;
 				}
+
+				// With no username to check, compare the email instead, so a row whose email doesn't belong to this user ID doesn't overwrite that user.
+				// Rows with neither a username nor an email are still imported by ID.
+				// WordPress saves "&" in emails as "&amp;", so decode the saved email first.
+				if ( $user && empty( $userdata['user_login'] ) && ! empty( $userdata['user_email'] ) && strcasecmp( $userdata['user_email'], wp_specialchars_decode( $user->user_email ) ) !== 0 ) {
+					/* translators: 1: user ID, 2: email address of the existing user with that ID, 3: email address in the CSV row */
+					$error_message   = sprintf( __( 'User ID %1$d belongs to the email "%2$s" on this site, not "%3$s", and the row has no username, so this row was skipped. Add the user_login column, or if the IDs in your CSV are not user IDs from this site, set the column mapped to "User ID" to "Skip Column" and import again.', 'pmpro-import-users-from-csv' ), $user->ID, wp_specialchars_decode( $user->user_email ), $userdata['user_email'] );
+					$errors[ $rkey ] = new WP_Error( 'user_id_mismatch', $error_message );
+					$rkey++;
+					$batch_count++;
+					continue;
+				}
 			}
 
 			// Something to be done before importing one user?
@@ -1272,7 +1284,7 @@ class PMPro_Import_Users_From_CSV {
 										<option value="custom:<?php echo esc_attr( sanitize_key( $header ) ); ?>"><?php esc_html_e( 'Custom User Meta', 'pmpro-import-users-from-csv' ); ?></option>
 										
 									</select>
-									<p class="pmproiucsv-id-hint" style="<?php echo 'ID' === $auto_map ? '' : 'display:none; '; ?>margin:4px 0 0; color:#646970; font-style:italic;"><?php esc_html_e( 'Rows will update the user with this ID on this site, even if "Update Existing Users" is not checked. If these are not user IDs from this site, choose "Skip Column".', 'pmpro-import-users-from-csv' ); ?></p>
+									<p class="pmproiucsv-id-hint" style="<?php echo 'ID' === $auto_map ? '' : 'display:none; '; ?>margin:4px 0 0; color:#646970; font-style:italic;"><?php esc_html_e( 'Rows will update the user with this ID on this site, even if "Update Existing Users" is not checked. Rows whose username (or email, if there is no username) does not match that user are skipped. If these are not user IDs from this site, choose "Skip Column".', 'pmpro-import-users-from-csv' ); ?></p>
 									<p class="pmproiucsv-custom-hint" style="display:none; margin:4px 0 0; color:#646970; font-style:italic;"><?php printf( esc_html__( 'Will be saved as meta key: %s', 'pmpro-import-users-from-csv' ), '<code>' . esc_html( sanitize_key( $header ) ) . '</code>' ); ?></p>
 								</td>
 							</tr>
