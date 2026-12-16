@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T15:42:44+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Import Members From CSV Add On 1.5.6\n"
+"POT-Creation-Date: 2026-12-16T15:37:00+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Import Members From CSV Add On 1.5.7\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-import-users-from-csv\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -44,48 +44,50 @@ msgid "provided filename does not exists"
 msgstr ""
 
 #. translators: %d: number of users imported or updated
-#: includes/import-users-from-csv.wpcli.php:27
+#: includes/import-users-from-csv.wpcli.php:26
 #, php-format
 msgid "Imported %d users"
 msgstr ""
 
-#: includes/import-users-from-csv.wpcli.php:30
+#: includes/import-users-from-csv.wpcli.php:29
 msgid "with errors:"
 msgstr ""
 
 #. translators: 1: line number, 2: error message
-#: includes/import-users-from-csv.wpcli.php:35
-#: pmpro-import-users-from-csv.php:1351
+#: includes/import-users-from-csv.wpcli.php:34
+#: pmpro-import-users-from-csv.php:1363
 #, php-format
 msgid "[Line %1$s] %2$s"
 msgstr ""
 
-#: includes/import-users-from-csv.wpcli.php:44
+#: includes/import-users-from-csv.wpcli.php:43
 msgid "usage: wp iucsv import /path/to/file.csv [--users_update=false] [--new_user_notification]"
 msgstr ""
 
-#. translators: %1$s: URL of the recurring billing and expiration dates documentation
-#: includes/pmpro-membership-data.php:379
+#. translators: %1$s: URL of the recurring billing and expiration dates documentation, %2$s: comma-separated list of user IDs
+#: includes/pmpro-membership-data.php:393
 #, php-format
-msgid "User imported with both an active subscription and a membership enddate. This configuration is not recommended with PMPro (%1$s). The enddate was still imported and will be used as the expiration date for this membership."
+msgid "User imported with both an active subscription and a membership enddate. This configuration is not recommended with PMPro (%1$s). The enddate was still imported and will be used as the expiration date for this membership. User IDs: %2$s"
 msgstr ""
 
-#: includes/pmpro-membership-data.php:394
-msgid "Failed to import membership level. Level does not exist. Please confirm your membership_id value corresponds to one of your membership ID's"
+#. translators: %s: comma-separated list of user IDs, each followed by its membership_id value in parentheses
+#: includes/pmpro-membership-data.php:420
+#, php-format
+msgid "Failed to import membership level. Level does not exist. Please confirm your membership_id value corresponds to one of your membership ID's. User IDs: %s"
 msgstr ""
 
 #. translators: %s: comma-separated list of user IDs, each followed by its membership_status value in parentheses
-#: includes/pmpro-membership-data.php:421
+#: includes/pmpro-membership-data.php:447
 #, php-format
 msgid "Unrecognized membership_status value. Use active, inactive, cancelled, admin_cancelled, or expired. The membership was imported as active, or as inactive if the end date is in the past. User IDs: %s"
 msgstr ""
 
-#: includes/pmpro-membership-data.php:436
-#: includes/pmpro-membership-data.php:439
+#: includes/pmpro-membership-data.php:462
+#: includes/pmpro-membership-data.php:465
 msgid "Skip Existing Members"
 msgstr ""
 
-#: includes/pmpro-membership-data.php:442
+#: includes/pmpro-membership-data.php:468
 msgid "Do not change the membership level of users with the same active membership level during import."
 msgstr ""
 
@@ -237,241 +239,247 @@ msgstr ""
 msgid "User ID %1$d belongs to the username \"%2$s\" on this site, not \"%3$s\", so this row was skipped. If the IDs in your CSV are not user IDs from this site, set the column mapped to \"User ID\" to \"Skip Column\" and import again."
 msgstr ""
 
+#. translators: 1: user ID, 2: email address of the existing user with that ID, 3: email address in the CSV row
+#: pmpro-import-users-from-csv.php:824
+#, php-format
+msgid "User ID %1$d belongs to the email \"%2$s\" on this site, not \"%3$s\", and the row has no username, so this row was skipped. Add the user_login column, or if the IDs in your CSV are not user IDs from this site, set the column mapped to \"User ID\" to \"Skip Column\" and import again."
+msgstr ""
+
 #. translators: %s: user ID from the CSV row
-#: pmpro-import-users-from-csv.php:879
+#: pmpro-import-users-from-csv.php:891
 #, php-format
 msgid "No user with ID %s exists on this site, so this row was skipped. If the IDs in your CSV are not user IDs from this site, set the column mapped to \"User ID\" to \"Skip Column\" and import again."
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:969
+#: pmpro-import-users-from-csv.php:981
 msgid "WordPress User Fields"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:971
+#: pmpro-import-users-from-csv.php:983
 msgid "Email Address"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:972
+#: pmpro-import-users-from-csv.php:984
 msgid "Username"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:973
+#: pmpro-import-users-from-csv.php:985
 msgid "Password"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:974
+#: pmpro-import-users-from-csv.php:986
 msgid "First Name"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:975
+#: pmpro-import-users-from-csv.php:987
 msgid "Last Name"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:976
+#: pmpro-import-users-from-csv.php:988
 msgid "Display Name"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:977
+#: pmpro-import-users-from-csv.php:989
 msgid "Nicename / Slug"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:978
+#: pmpro-import-users-from-csv.php:990
 msgid "Website URL"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:979
+#: pmpro-import-users-from-csv.php:991
 msgid "Registration Date"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:980
+#: pmpro-import-users-from-csv.php:992
 msgid "Bio / Description"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:981
+#: pmpro-import-users-from-csv.php:993
 msgid "Nickname"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:982
+#: pmpro-import-users-from-csv.php:994
 msgid "User Role"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:983
+#: pmpro-import-users-from-csv.php:995
 msgid "User ID"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:990
+#: pmpro-import-users-from-csv.php:1002
 msgid "PMPro Membership Fields"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:992
+#: pmpro-import-users-from-csv.php:1004
 msgid "Membership Level ID"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:993
+#: pmpro-import-users-from-csv.php:1005
 msgid "Membership Status"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:994
+#: pmpro-import-users-from-csv.php:1006
 msgid "Start Date"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:995
+#: pmpro-import-users-from-csv.php:1007
 msgid "End Date"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:996
+#: pmpro-import-users-from-csv.php:1008
 msgid "Billing Amount"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:997
+#: pmpro-import-users-from-csv.php:1009
 msgid "Billing Cycle Number"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:998
+#: pmpro-import-users-from-csv.php:1010
 msgid "Billing Cycle Period"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:999
+#: pmpro-import-users-from-csv.php:1011
 msgid "Initial Payment"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1000
+#: pmpro-import-users-from-csv.php:1012
 msgid "Billing Limit"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1001
+#: pmpro-import-users-from-csv.php:1013
 msgid "Trial Amount"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1002
+#: pmpro-import-users-from-csv.php:1014
 msgid "Trial Limit"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1003
+#: pmpro-import-users-from-csv.php:1015
 msgid "Discount Code"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1004
+#: pmpro-import-users-from-csv.php:1016
 msgid "Discount Code ID"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1005
+#: pmpro-import-users-from-csv.php:1017
 msgid "Payment Gateway"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1006
+#: pmpro-import-users-from-csv.php:1018
 msgid "Subscription Transaction ID"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1007
+#: pmpro-import-users-from-csv.php:1019
 msgid "Payment Transaction ID"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1008
+#: pmpro-import-users-from-csv.php:1020
 msgid "Order Status"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1009
+#: pmpro-import-users-from-csv.php:1021
 msgid "Affiliate ID"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1010
+#: pmpro-import-users-from-csv.php:1022
 msgid "Order Timestamp"
 msgstr ""
 
 #. translators: %s: The label of the PMPro user field group.
-#: pmpro-import-users-from-csv.php:1044
+#: pmpro-import-users-from-csv.php:1056
 #, php-format
 msgid "%s (User Fields)"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1195
+#: pmpro-import-users-from-csv.php:1207
 msgid "Could not read CSV file headers. Please try uploading your file again."
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1219
+#: pmpro-import-users-from-csv.php:1231
 msgid "Warning:"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1219
+#: pmpro-import-users-from-csv.php:1231
 msgid "It looks like your CSV may be missing a header row. The first row appears to contain user data rather than column names, which will cause the import to fail. Please add a header row to your CSV file and re-upload."
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1226
+#: pmpro-import-users-from-csv.php:1238
 msgid "Map CSV Fields"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1227
+#: pmpro-import-users-from-csv.php:1239
 msgid "Match each column from your CSV file to the corresponding WordPress or membership field. Columns set to \"Skip\" will not be imported."
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1239
+#: pmpro-import-users-from-csv.php:1251
 msgid "CSV Column"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1240
+#: pmpro-import-users-from-csv.php:1252
 msgid "Sample Value"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1241
+#: pmpro-import-users-from-csv.php:1253
 msgid "Maps To"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1247
+#: pmpro-import-users-from-csv.php:1259
 #, php-format
 msgid "Column %d"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1262
+#: pmpro-import-users-from-csv.php:1274
 msgid "— Skip Column —"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1272
+#: pmpro-import-users-from-csv.php:1284
 msgid "Custom User Meta"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1275
-msgid "Rows will update the user with this ID on this site, even if \"Update Existing Users\" is not checked. If these are not user IDs from this site, choose \"Skip Column\"."
+#: pmpro-import-users-from-csv.php:1287
+msgid "Rows will update the user with this ID on this site, even if \"Update Existing Users\" is not checked. Rows whose username (or email, if there is no username) does not match that user are skipped. If these are not user IDs from this site, choose \"Skip Column\"."
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1276
+#: pmpro-import-users-from-csv.php:1288
 #, php-format
 msgid "Will be saved as meta key: %s"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1298
+#: pmpro-import-users-from-csv.php:1310
 msgid "Confirm Mapping and Import"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1301
+#: pmpro-import-users-from-csv.php:1313
 msgid "Cancel"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1330
+#: pmpro-import-users-from-csv.php:1342
 msgid "Import Users From CSV is no longer required to import users and members with Paid Memberships Pro. The plugin has been deactivated."
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1346
+#: pmpro-import-users-from-csv.php:1358
 #, php-format
 msgid "BEGIN %s"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1364
+#: pmpro-import-users-from-csv.php:1376
 msgid "Run Import"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1406
+#: pmpro-import-users-from-csv.php:1418
 msgid "View Documentation"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1406
+#: pmpro-import-users-from-csv.php:1418
 msgid "Docs"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1407
+#: pmpro-import-users-from-csv.php:1419
 msgid "Visit Customer Support Forum"
 msgstr ""
 
-#: pmpro-import-users-from-csv.php:1407
+#: pmpro-import-users-from-csv.php:1419
 msgid "Support"
 msgstr ""
