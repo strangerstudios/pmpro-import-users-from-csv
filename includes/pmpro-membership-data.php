@@ -71,6 +71,29 @@ function pmproiucsv_is_iu_import_usermeta($usermeta, $userdata)
 add_filter("pmproiucsv_import_usermeta", "pmproiucsv_is_iu_import_usermeta", 10, 2);
 
 /**
+ * Check mapped dates before writing any part of the user record.
+ *
+ * @param array $usermeta Filtered CSV metadata.
+ * @return true|WP_Error
+ */
+function pmproiucsv_validate_membership_dates( $usermeta ) {
+	foreach ( array( 'membership_startdate', 'membership_enddate', 'membership_timestamp' ) as $field ) {
+		$key = 'import_' . $field;
+		if ( ! isset( $usermeta[ $key ] ) || '' === $usermeta[ $key ] ) {
+			continue;
+		}
+
+		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})(?: (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d)?$/D', $usermeta[ $key ], $parts )
+			|| ! checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ) {
+			/* translators: %s: CSV column name. */
+			return new WP_Error( 'invalid_membership_date', sprintf( __( 'Invalid date in %s. Use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS.', 'pmpro-import-users-from-csv' ), $field ) );
+		}
+	}
+
+	return true;
+}
+
+/**
  * Clean up import meta after the user data and user meta has been imported.
  *
  * @param int $user_id The user's ID of the recently imported user. 
@@ -458,6 +481,10 @@ function pmproiucsv_report_unknown_status( $errors, $user_ids ) {
  * @since 0.4
  */
 function pmproiucsv_add_import_options() { ?>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Membership Dates', 'pmpro-import-users-from-csv' ); ?></th>
+		<td><?php esc_html_e( 'For membership_startdate, membership_enddate and membership_timestamp, use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. Leave unused dates blank. Rows with invalid dates are skipped and logged.', 'pmpro-import-users-from-csv' ); ?></td>
+	</tr>
 	<tr>
 		<th scope="row"><?php esc_html_e( 'Skip Existing Members' , 'pmpro-import-users-from-csv'); ?></th>
 		<td>
