@@ -24,7 +24,7 @@ If you find an issue/bug, let us know by [creating a detailed GitHub issue](http
 This is a developer's portal for Import Members From CSV. We do not offer support on this channel. **Any support related questions should be directed to [paidmembershipspro.com/add-ons/pmpro-import-users-csv/](https://www.paidmembershipspro.com/add-ons/pmpro-import-users-csv/).**
 
 ## Contributing to Import Members From CSV ##
-We encourage and welcome any contribution to Import Members From CSV. Please read the [guidelines for contributing](https://github.com/strangerstudios/paid-memberships-pro/blob/dev/.github/CONTRIBUTING.md) to this repository.
+We encourage and welcome any contribution to Import Members From CSV. Please read the [guidelines for contributing](https://github.com/strangerstudios/pmpro-import-users-from-csv/blob/dev/.github/CONTRIBUTING.md) to this repository.
 
 There are various **ways to the help development** of Import Members From CSV:
 
