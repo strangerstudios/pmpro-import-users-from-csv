@@ -799,6 +799,16 @@ class PMPro_Import_Users_From_CSV {
 				continue;
 			}
 
+			if ( function_exists( 'pmproiucsv_validate_membership_dates' ) ) {
+				$date_check = pmproiucsv_validate_membership_dates( $usermeta );
+				if ( is_wp_error( $date_check ) ) {
+					$errors[ $rkey ] = $date_check;
+					$rkey++;
+					$batch_count++;
+					continue;
+				}
+			}
+
 			$user = $user_id = false;
 
 			if ( ! empty( $userdata['ID'] ) ) {
